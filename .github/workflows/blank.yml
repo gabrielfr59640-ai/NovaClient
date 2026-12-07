@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q nova-solo.zip
+      - run: unzip -q nova-solo-fixed.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,4 +18,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nova-solo
-          path: nova-solo/build/libs/*.jar
+          path: nova-solo-fixed/build/libs/*.jar
