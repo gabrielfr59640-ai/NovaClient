@@ -5,7 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q nova-solo-fixed.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +13,7 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle build --no-daemon
-        working-directory: nova-solo
       - uses: actions/upload-artifact@v4
         with:
-          name: nova-solo
-          path: nova-solo-fixed/build/libs/*.jar
+          name: nova
+          path: build/libs/*.jar
