@@ -16,4 +16,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nova
-          path: build/libs/*.jar
+          path: nova-solo/build/libs/*.jar
