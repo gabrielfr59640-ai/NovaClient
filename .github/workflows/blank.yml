@@ -12,11 +12,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
+      - name: Unzip the project if needed
+        run: |
+          ZIP=$(find . -maxdepth 2 -iname "*.zip" | head -n1)
+          if [ -n "$ZIP" ]; then
+            echo "Zip trouve : $ZIP -> extraction dans _project/"
+            mkdir -p _project
+            unzip -o "$ZIP" -d _project
+          fi
       - name: Find the Gradle project
         id: proj
         run: |
-          DIR=$(dirname "$(find . -maxdepth 3 -name settings.gradle | head -n1)")
-          if [ -z "$DIR" ] || [ "$DIR" = "." ]; then DIR="."; fi
+          DIR=$(dirname "$(find . -maxdepth 6 -name settings.gradle | head -n1)")
+          if [ -z "$DIR" ]; then
+            echo "Aucun settings.gradle trouve (ni a la racine, ni dans un zip)." >&2
+            exit 1
+          fi
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
           echo "Projet trouve dans : $DIR"
       - run: gradle build --no-daemon
