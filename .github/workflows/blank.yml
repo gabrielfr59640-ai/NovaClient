@@ -5,6 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Dézipper le projet
+        run: unzip -o nova-solo.zip -d .
+      - name: Vérifier la structure extraite
+        run: find . -maxdepth 2 -not -path "*/.git*"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,5 +22,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nova
-          path: nova-solo/build/libs/*.jar
+          path: build/libs/*.jar
           if-no-files-found: error
